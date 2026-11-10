@@ -120,18 +120,8 @@ export default function GoogleSignInButton({
 
   const handleClick = () => {
     setIsLoading(true);
-    // If GSI popup prompt is supported, try prompt; else initiate OAuth redirect
-    if (window.google?.accounts?.id) {
-      try {
-        window.google.accounts.id.prompt();
-      } catch {
-        router.push('/api/auth/google');
-        return;
-      }
-    }
-
-    // Direct redirect to our server-side OAuth flow
-    router.push('/api/auth/google');
+    // Standard full browser redirect to server-side Google OAuth endpoint
+    window.location.href = '/api/auth/google';
   };
 
   return (

@@ -4,7 +4,11 @@ export async function GET(request: NextRequest) {
   const code = request.nextUrl.searchParams.get('code');
   const error = request.nextUrl.searchParams.get('error');
 
-  const origin = request.nextUrl.origin;
+  const host = request.headers.get('x-forwarded-host') || request.nextUrl.host;
+  const proto = request.headers.get('x-forwarded-proto') || (host.includes('localhost') ? 'http' : 'https');
+  const origin = (process.env.NEXTAUTH_URL && !process.env.NEXTAUTH_URL.includes('localhost') && !host.includes('localhost'))
+    ? process.env.NEXTAUTH_URL.replace(/\/$/, '')
+    : `${proto}://${host}`;
 
   if (error || !code) {
     const errorMsg = error || 'Authorization was cancelled or failed';
@@ -20,7 +24,8 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const redirectUri = `${origin}/api/auth/callback/google`;
+  // Use the exact pathname this request arrived on (/api/auth/google/callback or /api/auth/callback/google)
+  const redirectUri = `${origin}${request.nextUrl.pathname}`;
 
   try {
     // 1. Exchange authorization code for access token
