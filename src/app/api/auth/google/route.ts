@@ -10,14 +10,12 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  // Detect origin dynamically so localhost:3000, localhost:3001, Vercel, etc. all work seamlessly
+  // Detect origin dynamically from the real request domain (handles localhost and Vercel cleanly)
   const host = request.headers.get('x-forwarded-host') || request.nextUrl.host;
   const proto = request.headers.get('x-forwarded-proto') || (host.includes('localhost') ? 'http' : 'https');
-  const origin = (process.env.NEXTAUTH_URL && !process.env.NEXTAUTH_URL.includes('localhost') && !host.includes('localhost'))
-    ? process.env.NEXTAUTH_URL.replace(/\/$/, '')
-    : `${proto}://${host}`;
+  const origin = `${proto}://${host}`;
 
-  // Use /api/auth/google/callback which is registered in Google Cloud Console for both localhost and Vercel
+  // Use /api/auth/google/callback which is registered in Google Cloud Console
   const redirectUri = `${origin}/api/auth/google/callback`;
 
   const googleAuthUrl = new URL('https://accounts.google.com/o/oauth2/v2/auth');

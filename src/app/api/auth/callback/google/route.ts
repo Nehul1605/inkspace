@@ -6,9 +6,7 @@ export async function GET(request: NextRequest) {
 
   const host = request.headers.get('x-forwarded-host') || request.nextUrl.host;
   const proto = request.headers.get('x-forwarded-proto') || (host.includes('localhost') ? 'http' : 'https');
-  const origin = (process.env.NEXTAUTH_URL && !process.env.NEXTAUTH_URL.includes('localhost') && !host.includes('localhost'))
-    ? process.env.NEXTAUTH_URL.replace(/\/$/, '')
-    : `${proto}://${host}`;
+  const origin = `${proto}://${host}`;
 
   if (error || !code) {
     const errorMsg = error || 'Authorization was cancelled or failed';
