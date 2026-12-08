@@ -29,7 +29,7 @@ const AuthContext = createContext<AuthContextType>({
 // Predefined accounts with known credentials
 const defaultCredentials: Record<string, { user: User; pass: string }> = {
   'admin@inkspace.com': {
-    user: initialUsers[0], // Admin User
+    user: initialUsers[0], // Arjun Kapoor (Chief Editor / Admin)
     pass: 'admin123',
   },
   'alex@inkspace.com': {
@@ -197,7 +197,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       email: trimmedEmail,
       avatar:
         googleUser.avatar ||
-        'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face',
+        'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
       bio: 'Storyteller & reader on InkSpace.',
       role: trimmedEmail.includes('admin') ? 'admin' : 'user',
       createdAt: new Date().toISOString(),

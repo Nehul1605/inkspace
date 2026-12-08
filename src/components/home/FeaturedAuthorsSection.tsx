@@ -36,9 +36,9 @@ export default function FeaturedAuthorsSection() {
           </Link>
         </div>
 
-        {/* Authors Grid */}
+        {/* Authors Grid (2 balanced rows of 4 real community voices) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {initialUsers.map((author) => (
+          {initialUsers.slice(0, 8).map((author, idx) => (
             <div
               key={author.id}
               className="bg-white rounded-3xl p-6 border border-[#f0eee9] hover:shadow-lg transition-all duration-300 text-center flex flex-col justify-between"
@@ -58,7 +58,11 @@ export default function FeaturedAuthorsSection() {
                   {author.name}
                 </h3>
                 <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#faefe8] text-[#c25e36] my-1.5">
-                  {author.role === 'admin' ? 'Chief Editor' : 'Staff Writer'}
+                  {author.role === 'admin'
+                    ? 'Chief Editor'
+                    : idx < 4
+                    ? 'Staff Writer'
+                    : 'Community Writer'}
                 </span>
 
                 <p className="text-xs text-[#78716c] leading-relaxed line-clamp-3 mt-1">

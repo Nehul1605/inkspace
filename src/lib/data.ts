@@ -14,10 +14,10 @@ export const initialCategories: Category[] = [
 export const initialUsers: User[] = [
   {
     id: 'user-admin',
-    name: 'Admin User',
+    name: 'Arjun Kapoor',
     email: 'admin@inkspace.com',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face',
-    bio: 'Platform Administrator & Chief Editor at InkSpace. Curating quality writing from around the globe.',
+    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
+    bio: 'Chief Editor & Platform Lead at InkSpace. Curating thoughtful writing across engineering, design, and independent publishing.',
     role: 'admin',
     createdAt: '2026-01-01T00:00:00Z',
   },
@@ -48,10 +48,735 @@ export const initialUsers: User[] = [
     role: 'user',
     createdAt: '2026-03-10T00:00:00Z',
   },
+  {
+    id: 'user-ananya',
+    name: 'Ananya Verma',
+    email: 'ananya.v@inkspace.com',
+    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face',
+    bio: 'Frontend engineer writing about local-first web apps, CSS craftsmanship, and calm weekend routines.',
+    role: 'user',
+    createdAt: '2026-04-12T00:00:00Z',
+  },
+  {
+    id: 'user-kabir',
+    name: 'Kabir Malhotra',
+    email: 'kabir.m@inkspace.com',
+    avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&h=150&fit=crop&crop=face',
+    bio: 'Bootstrapped founder sharing candid field notes on pricing, small teams, and sustainable software.',
+    role: 'user',
+    createdAt: '2026-05-19T00:00:00Z',
+  },
+  {
+    id: 'user-meera',
+    name: 'Meera Nair',
+    email: 'meera.n@inkspace.com',
+    avatar: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=150&h=150&fit=crop&crop=face',
+    bio: 'Physiotherapist & amateur marathoner exploring posture, circadian health, and daily movement.',
+    role: 'user',
+    createdAt: '2026-06-08T00:00:00Z',
+  },
+  {
+    id: 'user-daniel',
+    name: 'Daniel Okafor',
+    email: 'daniel.o@inkspace.com',
+    avatar: 'https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=150&h=150&fit=crop&crop=face',
+    bio: 'Visual designer and filter-coffee fan obsessing over editorial typography and thoughtful interfaces.',
+    role: 'user',
+    createdAt: '2026-07-22T00:00:00Z',
+  },
+  {
+    id: 'user-sara',
+    name: 'Sara Lindqvist',
+    email: 'sara.l@inkspace.com',
+    avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&h=150&fit=crop&crop=face',
+    bio: 'Slow-travel writer and street photographer documenting scenic railways and quiet midnight walks.',
+    role: 'user',
+    createdAt: '2026-08-15T00:00:00Z',
+  },
+  {
+    id: 'user-dev',
+    name: 'Dev Patel',
+    email: 'dev.p@inkspace.com',
+    avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&h=150&fit=crop&crop=face',
+    bio: 'CS grad student sharing plain-English mental models, study systems, and distributed architectures.',
+    role: 'user',
+    createdAt: '2026-09-04T00:00:00Z',
+  },
+  {
+    id: 'user-nisha',
+    name: 'Nisha Deshmukh',
+    email: 'nisha.d@inkspace.com',
+    avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150&h=150&fit=crop&crop=face',
+    bio: 'Literature educator writing about deep reading, analog notebooks, and balanced digital habits.',
+    role: 'user',
+    createdAt: '2026-10-02T00:00:00Z',
+  },
+  {
+    id: 'user-lucas',
+    name: 'Lucas Meyer',
+    email: 'lucas.m@inkspace.com',
+    avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&h=150&fit=crop&crop=face',
+    bio: 'Backend architect and open-source contributor exploring edge runtimes and resilient systems.',
+    role: 'user',
+    createdAt: '2026-11-01T00:00:00Z',
+  },
 ];
 
 export const initialBlogs: Blog[] = [
-  // 1. Featured Story 1 from Reference
+  // Dec 7, 2026 — Technology
+  {
+    id: 'b-22',
+    title: 'Local-First Software: Why Your Apps Should Own Their Data',
+    slug: 'local-first-software-why-apps-should-own-data',
+    excerpt: 'Cloud-only architectures made collaboration seamless at the cost of latency and permanence. Local-first engineering brings instant speed back to the browser.',
+    content: `Open a modern notes application on a commuter train and watch the spinner turn. Even to view a shopping list you typed yesterday, the software often needs to handshake with a server thousands of miles away, validate a session token, and stream JSON across shaky cellular bandwidth.
+
+Over the past fifteen years, web software traded **ownership and immediacy** for centralized convenience. Today, a quiet architectural movement—**local-first software**—is proving we no longer have to choose between snappy offline performance and effortless multi-device sync.
+
+---
+
+### 1. The Latency Tax of Cloud-Only Applications
+Human perception registers any UI delay above **100 milliseconds** as friction. Yet standard request-response web apps routinely spend 250–600 milliseconds on a single round trip before rendering a button click.
+
+When your primary database lives strictly on someone else’s servers:
+- **Network drops halt creative flow:** Losing Wi-Fi in a cafe or airplane turns a billion-dollar workstation into an unresponsive browser tab.
+- **Software vanishes when startups fold:** Countless writing tools, bookmarks managers, and creative archives have disappeared overnight simply because hosting bills stopped being paid.
+- **Vendor lock-in becomes invisible:** Exporting years of personal thinking often produces mangled HTML dumps instead of clean, portable files.
+
+---
+
+### 2. How CRDTs and Sync Engines Changed the Game
+Early attempts at offline apps relied on fragile last-write-wins timestamps that silently overwrote collaborator edits. Modern **Conflict-Free Replicated Data Types (CRDTs)** solve this mathematically.
+
+Instead of mutating a single row in a remote database, every edit is stored as a lightweight, timestamped operation in local browser storage (such as IndexedDB or OPFS). When connectivity returns:
+1. **Local writes happen in under 2 milliseconds:** Typing, dragging cards, and filtering tables never wait for the network.
+2. **Background synchronization merges state:** Peers exchange compact deltas automatically without manual "resolve conflict" modals.
+3. **Full data portability:** Because the full working dataset lives locally, instant local backups and Markdown exports require zero backend compute.
+
+---
+
+### 3. Practical Patterns for Builders in 2026
+You do not need to rewrite an entire platform from scratch to adopt local-first thinking. Start with the workflows where latency hurts your users most:
+
+- **Optimistic UI by default:** Commit user actions to local state immediately and reconcile server acknowledgments silently in the background.
+- **Cache structured reads cleanly:** Persist recent articles, drafts, and user preferences locally so returning visitors see meaningful content on the very first paint.
+- **Design for offline drafts:** Any writing or publishing product should preserve unsaved paragraphs locally every few keystrokes—never losing an author’s work to an expired session.
+
+> "The best software feels like a physical tool in your hand: instant to pick up, indifferent to your Wi-Fi signal, and faithful to the work you put into it."`,
+    coverImage: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&h=700&fit=crop',
+    category: 'technology',
+    tags: ['Technology', 'Architecture', 'Web Engineering', 'Local-First'],
+    author: {
+      id: 'user-ananya',
+      name: 'Ananya Verma',
+      avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face',
+      bio: 'Frontend engineer writing about local-first web apps, CSS craftsmanship, and calm weekend routines.',
+    },
+    readTime: '3 min read',
+    publishedAt: '2026-12-07T09:15:00Z',
+    updatedAt: '2026-12-07T09:15:00Z',
+    isPublished: true,
+    isFeatured: false,
+    bookmarkedBy: [],
+    likes: 289,
+    views: 1540,
+  },
+
+  // Dec 5, 2026 — Lifestyle
+  {
+    id: 'b-21',
+    title: 'The Art of Slow Mornings: Designing a Day Before the Screen',
+    slug: 'the-art-of-slow-mornings-before-the-screen',
+    excerpt: 'Checking notifications within ninety seconds of waking hands your nervous system to everyone else’s priorities. Here is how forty quiet minutes reshape an entire day.',
+    content: `Most people do not actually wake up in their own bedroom. Within ninety seconds of opening their eyes, they invite a hundred strangers’ opinions, overnight Slack emergencies, and breaking headlines straight onto their pillow.
+
+Neurobiologically, the first thirty to forty-five minutes after waking represent a rare **theta-to-alpha brainwave transition**. Your analytical defenses are low, your creative associative memory is unusually fluid, and your stress baseline is waiting for a cue.
+
+---
+
+### 1. Why the First Hour Sets Your Emotional Ceiling
+When you start the morning by reacting to an inbox, you train your nervous system to operate in defensive triage. Everything that follows—conversations, coding tasks, editorial writing—gets filtered through artificial urgency.
+
+Compare two mornings:
+- **The Reactive Morning:** Phone alarm, news feed scroll, three work messages read in bed, rushed espresso, immediate context switching.
+- **The Anchored Morning:** Natural light, water, ten minutes of unhurried movement or reading, and one clearly chosen priority before opening a laptop.
+
+The actual clock difference between the two routines is often less than **twenty-five minutes**, yet the subjective difference in calm and output spans the entire workday.
+
+---
+
+### 2. Three Low-Friction Anchors Worth Keeping
+You do not need an elaborate two-hour biohacking checklist to protect your morning. Consistency beats complexity every single time:
+
+1. **Charge your phone outside the bedroom:** A \$12 analog alarm clock is still the highest-ROI wellness purchase available.
+2. **Step outside for five minutes of daylight:** Even under overcast winter skies, natural morning luminance signals circadian alertness far better than indoor LEDs.
+3. **Write three unedited lines on paper:** Capture whatever problem is lingering in your head before digital tabs compete for your attention.
+
+---
+
+### 3. Reclaiming Attention as a Daily Practice
+Slow mornings are not about moving slowly all day; they are about choosing your own tempo before the world chooses one for you. Even during deadline weeks, protecting twenty minutes of unmediated silence turns reactive busywork back into deliberate craft.
+
+Notice too what happens to your creative output across an entire month when mornings stay protected. Instead of waking up already behind someone else’s inbox, you sit down at your desk having already read a chapter, moved your body, and clarified your single priority. Over ninety days, those quiet early hours compound into finished books, thoughtful architecture decisions, and noticeably steadier conversations with teammates and family.
+
+> "How you spend the first half-hour of waking quietly teaches your mind whether you own your life—or merely rent it out in fifteen-minute notifications."`,
+    coverImage: 'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1200&h=700&fit=crop',
+    category: 'lifestyle',
+    tags: ['Lifestyle', 'Mindfulness', 'Morning Routine', 'Wellness'],
+    author: {
+      id: 'user-nisha',
+      name: 'Nisha Deshmukh',
+      avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150&h=150&fit=crop&crop=face',
+      bio: 'Literature educator writing about deep reading, analog notebooks, and balanced digital habits.',
+    },
+    readTime: '3 min read',
+    publishedAt: '2026-12-05T07:45:00Z',
+    updatedAt: '2026-12-05T07:45:00Z',
+    isPublished: true,
+    isFeatured: false,
+    bookmarkedBy: [],
+    likes: 318,
+    views: 1710,
+  },
+
+  // Dec 4, 2026 — Lifestyle
+  {
+    id: 'b-25',
+    title: 'Digital Minimalism Without Becoming a Hermit',
+    slug: 'digital-minimalism-without-becoming-a-hermit',
+    excerpt: 'You do not need a cabin in the woods to fix your relationship with technology. Practical guardrails let you enjoy the modern web without living inside feeds.',
+    content: `Every few months, someone posts a dramatic essay announcing they are deleting every social account, switching to a flip phone, and retreating to analog notebooks forever. Three weeks later, they quietly reappear because modern work, banking, navigation, and community life run on connected devices.
+
+**Digital minimalism** fails when treated as an all-or-nothing purity test. True minimalism is simply making sure every tool on your phone earns its rent in attention.
+
+---
+
+### 1. Separate Intentional Tools From Infinite Slots
+Not all screen time carries the same cognitive weight. Calling your parents, editing photos, or reading a long-form essay nourishes you; refreshing a short-form feed at 11:40 PM leaves you drained.
+
+Instead of counting total hours blindly, audit each app with one honest question: **Does this app give me a clear stopping point?**
+- **Finite tools:** Reading apps, podcasts, calendars, long-form blogs, messaging threads with real friends.
+- **Infinite loops:** Algorithmic discovery feeds, auto-playing short clips, and real-time outrage aggregators.
+
+---
+
+### 2. Friction Is Your Strongest Ally
+Willpower weakens by late afternoon, so rely on environment design instead:
+- **Turn off non-human notifications:** Keep alerts strictly for real people calling or messaging directly; silence every badge from news, shopping, and promotional apps.
+- **Move feeds off the home screen:** Requiring three intentional taps to open a distracting platform cuts impulsive pickups by more than half.
+- **Keep a physical book near your sofa:** Idle boredom looks for whatever object sits closest to your hand.
+
+---
+
+### 3. Rebuilding High-Bandwidth Leisure
+Notice how passive scrolling mostly fills the gap left when we feel too tired for active hobbies. Cooking a new recipe, walking without headphones, meeting friends for coffee, or journaling for ten minutes restores energy instead of borrowing it from tomorrow.
+
+Start small this weekend: pick one Sunday morning window from 8:00 AM to 11:00 AM where all social feeds stay closed. Keep navigation, music, and direct messages available if needed, and notice how slowly time expands when nothing is competing for your thumb. Most people discover they don’t actually miss constant updates—they just needed an intentional boundary that protects quiet hours without turning them into digital outcasts.
+
+> "Technology shines brightest when it serves as a quiet bridge to real life—not a permanent substitute for it."`,
+    coverImage: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=1200&h=700&fit=crop',
+    category: 'lifestyle',
+    tags: ['Lifestyle', 'Minimalism', 'Focus', 'Digital Wellbeing'],
+    author: {
+      id: 'user-priya',
+      name: 'Priya Sharma',
+      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face',
+      bio: 'Behavioral researcher & productivity coach.',
+    },
+    readTime: '2 min read',
+    publishedAt: '2026-12-04T16:10:00Z',
+    updatedAt: '2026-12-04T16:10:00Z',
+    isPublished: true,
+    isFeatured: false,
+    bookmarkedBy: [],
+    likes: 247,
+    views: 1320,
+  },
+
+  // Dec 2, 2026 (Blog 1 of 2) — Business
+  {
+    id: 'b-20',
+    title: 'Why Small, Focused Engineering Teams Outship Tech Giants',
+    slug: 'why-small-focused-engineering-teams-outship-giants',
+    excerpt: 'Headcount does not equal velocity. Here is how five-person product teams eliminate coordination drag and ship high-craft software in half the time.',
+    content: `One of the enduring myths in software business is that doubling team size doubles product output. Anyone who has watched a six-month feature crawl through twelve cross-functional alignment meetings knows the opposite is often true.
+
+When communication overhead scales quadratically with headcount, a **five-person senior team** operating with clear ownership routinely outships departments ten times its size.
+
+---
+
+### 1. The Hidden Cost of Coordination Layers
+Every additional handoff—from product spec to design review, backend API contract, frontend tickets, and QA sign-off—introduces translation loss. Half the engineering week evaporates in status updates explaining why a dependency is waiting on another team’s sprint cycle.
+
+Small teams bypass this drag through **direct context**:
+- **Shared mental models:** Everyone understands why the customer cares about the problem, not just what Jira ticket was assigned.
+- **Zero middle translation:** Designers and engineers iterate together inside live prototypes rather than static slide decks.
+- **Shorter feedback loops:** Shipping to real users takes days instead of quarters, making bad assumptions cheap to correct.
+
+---
+
+### 2. Three Habits of High-Output Compact Teams
+Small teams only win when they pair lean size with high discipline:
+1. **Default to clear written specs:** A crisp one-page narrative replaces five hours of recurring alignment calls.
+2. **Give builders end-to-end ownership:** When the person writing the endpoint also sees the user interface and production telemetry, quality rises effortlessly.
+3. **Protect focus from premature complexity:** Say no to custom microservices, sprawling abstractions, and bloated feature flags until scale truly demands them.
+
+---
+
+### 3. Craft as a Competitive Moat
+Large incumbents move slowly because every tiny improvement threatens internal turf or legacy contracts. A focused small team can obsess over typography, sub-second page transitions, thoughtful error states, and genuine customer empathy—turning software craft into an unfair advantage.
+
+Consider how often your favorite modern tools were built by fewer than ten people who actually used their own software daily. Because nobody hides behind three layers of product managers, user bug reports reach the exact engineer who wrote the module within minutes—and fixes ship the same afternoon. That tight loop between real pain and shipped relief is impossible to fake with organizational headcount.
+
+> "Great products rarely emerge from massive committees; they come from small circles of people who care deeply enough to sweat every detail."`,
+    coverImage: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&h=700&fit=crop',
+    category: 'business',
+    tags: ['Business', 'Startups', 'Leadership', 'Product Craft'],
+    author: {
+      id: 'user-admin',
+      name: 'Arjun Kapoor',
+      avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
+      bio: 'Chief Editor & Platform Lead at InkSpace.',
+    },
+    readTime: '2 min read',
+    publishedAt: '2026-12-02T14:20:00Z',
+    updatedAt: '2026-12-02T14:20:00Z',
+    isPublished: true,
+    isFeatured: false,
+    bookmarkedBy: [],
+    likes: 364,
+    views: 1960,
+  },
+
+  // Dec 2, 2026 (Blog 2 of 2) — Health
+  {
+    id: 'b-19',
+    title: 'Strength Training for Knowledge Workers: Posture, Mobility & Energy',
+    slug: 'strength-training-for-knowledge-workers',
+    excerpt: 'Eight hours at a desk silently stiffens hips, rounds shoulders, and drains afternoon focus. A minimal twice-weekly resistance routine reverses desk fatigue.',
+    content: `We treat mental fatigue as strictly a brain problem, yet half of that mid-afternoon fog starts in stiff thoracic spines, underactive glutes, and shallow chest breathing from hours hunched toward a monitor.
+
+You do not need competitive bodybuilding splits to feel dramatically stronger and sharper at work. Just **two focused 40-minute strength sessions per week** transform posture, insulin sensitivity, and cognitive stamina.
+
+---
+
+### 1. Why Desk Work Needs Resistance—Not Just Cardio
+Walking and jogging are extraordinary for cardiovascular health, yet neither fully counteracts the muscular imbalances caused by prolonged sitting: tight hip flexors, weak upper-back stabilizers, and forward-drifting necks.
+
+Progressive resistance training addresses the exact structural weak links of modern desk work:
+- **Posterior chain strength:** Hinges, bridges, and rows pull rounded shoulders back into effortless alignment.
+- **Grip and core stability:** Loaded carries rebuild deep trunk resilience without endless crunches.
+- **Metabolic clarity:** Contracting large muscle groups pulls circulating glucose out of the bloodstream, smoothing post-lunch energy crashes.
+
+---
+
+### 2. The Minimalist Four-Pattern Blueprint
+Build your sessions around four foundational human movements rather than isolated machine exercises:
+1. **Push:** Incline push-ups or overhead dumbbell presses.
+2. **Pull:** Chest-supported rows or pull-ups to strengthen the mid-back.
+3. **Squat / Lunge:** Goblet squats or split squats to restore hip and knee mobility.
+4. **Hinge / Carry:** Romanian deadlifts and heavy farmer’s walks.
+
+---
+
+### 3. Micro-Mobility Between Coding or Writing Blocks
+Every 90 minutes, stand up for just **two minutes**: hang gently from a doorway bar or reach overhead, perform ten slow bodyweight squats, and look out a window at least twenty feet away to relax eye strain.
+
+You will notice the payoff most strongly around 4:00 PM—right when most knowledge workers reach for a third espresso just to stay upright. Instead of fighting lower-back tension and shallow breathing, your posture stays naturally supported, your mood stays even, and your evening walk feels energizing rather than stiff. Consistency beats heroic gym sessions every single time.
+
+> "A resilient mind works far better when anchored inside a body that moves without stiffness or pain."`,
+    coverImage: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1200&h=700&fit=crop',
+    category: 'health',
+    tags: ['Health', 'Fitness', 'Mobility', 'Longevity'],
+    author: {
+      id: 'user-meera',
+      name: 'Meera Nair',
+      avatar: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=150&h=150&fit=crop&crop=face',
+      bio: 'Physiotherapist & amateur marathoner exploring posture, circadian health, and daily movement.',
+    },
+    readTime: '2 min read',
+    publishedAt: '2026-12-02T09:05:00Z',
+    updatedAt: '2026-12-02T09:05:00Z',
+    isPublished: true,
+    isFeatured: false,
+    bookmarkedBy: [],
+    likes: 276,
+    views: 1410,
+  },
+
+  // Nov 28, 2026 — Design
+  {
+    id: 'b-18',
+    title: 'Typography Hierarchy: How Type Size and Rhythm Shape Trust',
+    slug: 'typography-hierarchy-type-size-and-rhythm',
+    excerpt: 'Ninety percent of the web is words, yet typography is often the last detail tuned. Here is how editorial scale, line height, and contrast build instant credibility.',
+    content: `Before a visitor reads a single sentence on your website, their eyes judge **spaciousness, contrast, and typographic proportion** in less than half a second. Cluttered line heights and timid headings quietly signal amateur execution; confident editorial typography radiates authority before the first paragraph ends.
+
+---
+
+### 1. Contrast Creates Order Without Heavy Borders
+Many young interfaces overuse dark boxes, thick borders, and drop shadows because their typography lacks clear visual hierarchy. When headline scale, subheadings, and body text carry distinct weights and spacing, the page organizes itself naturally.
+
+Focus on three primary levers:
+- **Scale Ratio:** Use clear jumps between H1 display titles, H2 section anchors, and comfortable \`17px–19px\` body prose.
+- **Measure (Line Length):** Keep long-form reading columns between **60 and 72 characters** wide so eyes track effortlessly from line end to the next line start.
+- **Generous Line Height:** Body text needs roughly \`1.65–1.8\` line spacing so dense ideas breathe comfortably on backlit screens.
+
+---
+
+### 2. Pairing Serif Warmth With Sans Clarity
+Editorial platforms thrive when pairing expressive **display serifs** for headlines with crisp **humanist sans-serifs** for UI metadata, buttons, and navigation bars.
+- Serifs bring literary permanence, calm pacing, and human storytelling.
+- Sans-serifs keep timestamps, tags, and search controls razor-sharp at compact sizes.
+
+---
+
+### 3. Quiet Color Contrast Over Pure \`#000000\`
+Pure pitch-black text on pure \`#ffffff\` glare creates harsh optical halation during long reading sessions. Warm charcoal ink (\`#1c1917\` or \`#292524\`) resting on subtle cream paper (\`#fdfbf9\`) preserves crisp legibility while reducing eye fatigue dramatically.
+
+Finally, respect vertical rhythm across headings, lists, and blockquotes. When every paragraph breaks consistently and subheadings sit closer to the text they introduce than to the section above, readers scan and sink into long essays effortlessly. Good typography disappears completely, leaving only clear ideas between author and reader.
+
+> "Typography is what language looks like when someone takes the time to care about the reader."`,
+    coverImage: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=1200&h=700&fit=crop',
+    category: 'design',
+    tags: ['Design', 'Typography', 'UI Craft', 'Editorial'],
+    author: {
+      id: 'user-daniel',
+      name: 'Daniel Okafor',
+      avatar: 'https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=150&h=150&fit=crop&crop=face',
+      bio: 'Visual designer and filter-coffee fan obsessing over editorial typography and thoughtful interfaces.',
+    },
+    readTime: '2 min read',
+    publishedAt: '2026-11-28T11:30:00Z',
+    updatedAt: '2026-11-28T11:30:00Z',
+    isPublished: true,
+    isFeatured: false,
+    bookmarkedBy: [],
+    likes: 334,
+    views: 1790,
+  },
+
+  // Nov 24, 2026 — Travel
+  {
+    id: 'b-17',
+    title: 'Slow Rail Across Europe: Five Scenic Train Routes Worth Taking',
+    slug: 'slow-rail-across-europe-scenic-train-routes',
+    excerpt: 'Skip airport security queues and experience valleys, mountain passes, and harbor towns from panoramic train windows.',
+    content: `Flying compresses geography into sterile terminals and departure gates—you step inside a metal tube in one city and emerge disoriented in another. **Rail travel** restores the poetry of distance, letting coastlines gradually climb into snow-dusted mountain passes outside your window.
+
+---
+
+### 1. The Bernina Express: Chur to Tirano
+Crossing **55 tunnels and 196 bridges** through the Swiss Alps, this UNESCO-listed narrow-gauge route rises above emerald glaciers at 2,253 meters before spiralling down past Italian cypress trees into Lombardy.
+
+- **Best seat tip:** Book panoramic carriage windows facing south in late morning light.
+- **Unmissable stop:** Step off at Alp Grüm for fresh alpine soup overlooking the Palü Glacier.
+
+---
+
+### 2. The Bergen Line & Flåm Railway, Norway
+Linking Oslo’s fjords to Bergen across Europe’s highest mountain plateau, the Hardangervidda stretch feels like gliding across another planet in winter or golden autumn.
+
+---
+
+### 3. The West Highland Line, Scotland
+Winding out of Glasgow past brooding lochs, heather moors, and the iconic Glenfinnan Viaduct, this route feels timeless—especially with rain tapping softly against carriage glass and a warm cup of tea on your fold-down table.
+
+---
+
+### 4. Why Slow Transit Creates Better Memories
+When transit becomes part of the journey rather than an obstacle to endure, you arrive calm enough to actually notice local architecture, bakery aromas, and evening street life. Pack light—one compact carry-on rucksack—so platform transfers stay effortless.
+
+Two more routes belong on every rail lover’s map: **The Cinque Terre coastal spur** in Italy connecting pastel cliffside fishing villages in ten-minute hops, and **The Douro Valley line** in Portugal tracing terraced vineyards alongside sunlit river bends. Pick a window seat, order a local espresso from the dining car, and let Europe’s landscapes unfold at human speed.
+
+> "A train window turns a continent into an unbroken cinema reel where you never need to fasten a seatbelt."`,
+    coverImage: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&h=700&fit=crop',
+    category: 'travel',
+    tags: ['Travel', 'Rail', 'Europe', 'Slow Travel'],
+    author: {
+      id: 'user-sara',
+      name: 'Sara Lindqvist',
+      avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&h=150&fit=crop&crop=face',
+      bio: 'Slow-travel writer and street photographer documenting scenic railways and quiet midnight walks.',
+    },
+    readTime: '2 min read',
+    publishedAt: '2026-11-24T13:15:00Z',
+    updatedAt: '2026-11-24T13:15:00Z',
+    isPublished: true,
+    isFeatured: false,
+    bookmarkedBy: [],
+    likes: 412,
+    views: 2340,
+  },
+
+  // Nov 21, 2026 — Education
+  {
+    id: 'b-16',
+    title: 'Learning in Public: How Writing Accelerates Technical Mastery',
+    slug: 'learning-in-public-how-writing-accelerates-mastery',
+    excerpt: 'Waiting until you feel like an expert keeps most people silent forever. Publishing clear notes about what you learned this week compounds faster than passive study.',
+    content: `Most talented learners fall into the same quiet trap: they consume dozens of tutorials, highlight textbooks, and promise themselves they will start sharing articles "once they know enough." Yet expertise is not a prerequisite for writing clearly—**writing is how understanding becomes structured**.
+
+---
+
+### 1. The Illusion of Competence From Passive Consumption
+Watching an hour-long video walkthrough feels productive because everything looks logical while someone else explains it. The moment you sit down to write a clean 600-word summary from scratch, every hidden gap in your mental model jumps right onto the page.
+
+Publishing short learning logs forces honest rigor:
+- **You verify every edge case:** Knowing someone else might run your snippet makes you test details you would otherwise skim.
+- **You build searchable memory:** Six months later, your own blog becomes your cleanest personal reference library.
+- **You attract peers and mentors:** Helpful articles connect you with builders solving identical challenges worldwide.
+
+---
+
+### 2. What to Write When You Are Still Learning
+You never need to lecture from an ivory tower. Write the guide you wish existed three days ago:
+1. **Debugging Postmortems:** How you tracked down a subtle hydration mismatch or production timeout.
+2. **Concept Translators:** Explaining a dense paper or API in plain, human language with concrete examples.
+3. **Field Notes:** Comparing two real approaches you tested side by side with honest trade-offs.
+
+---
+
+### 3. Consistency Beats Viral Spikes
+One thoughtful, accurate article every two weeks builds a remarkably trusted body of work inside a year. Focus on clarity, accuracy, and genuine usefulness rather than chasing algorithmic clicks.
+
+Even when an essay reaches only twenty fellow builders, those twenty people often include hiring managers, open-source maintainers, or future co-founders who remember clear thinking far longer than a flashy social thread. Start today with the exact problem sitting on your desk—you will learn twice as fast while leaving breadcrumbs for the next person.
+
+> "Teach the person you were six months ago; nobody knows their exact confusion better than you do."`,
+    coverImage: 'https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?w=1200&h=700&fit=crop',
+    category: 'education',
+    tags: ['Education', 'Writing', 'Career Growth', 'Mastery'],
+    author: {
+      id: 'user-dev',
+      name: 'Dev Patel',
+      avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&h=150&fit=crop&crop=face',
+      bio: 'CS grad student sharing plain-English mental models, study systems, and distributed architectures.',
+    },
+    readTime: '2 min read',
+    publishedAt: '2026-11-21T10:45:00Z',
+    updatedAt: '2026-11-21T10:45:00Z',
+    isPublished: true,
+    isFeatured: false,
+    bookmarkedBy: [],
+    likes: 294,
+    views: 1620,
+  },
+
+  // Nov 18, 2026 — Productivity
+  {
+    id: 'b-15',
+    title: 'The Weekly Review Ritual That Eliminates Decision Fatigue',
+    slug: 'weekly-review-ritual-eliminates-decision-fatigue',
+    excerpt: 'Daily to-do lists break down when there is no weekly compass. Twenty calm minutes every Friday afternoon keeps your priorities aligned without micromanaging every hour.',
+    content: `Have you ever reached Friday evening exhausted from five straight days of meetings and quick messages, yet struggling to name one concrete milestone that truly moved forward?
+
+That frustration comes from operating strictly at **ground level**—reacting to whatever shouts loudest each morning—without ever stepping up to check the map. A 20-minute **Weekly Review** fixes that mismatch permanently.
+
+---
+
+### 1. Why Friday Afternoons Work Best
+Sunday night planning often feels heavy because Monday morning looms right behind it. Running your review at **3:30 PM on Friday** works while your week’s context is still fresh—and lets you shut your laptop for the weekend with a genuinely clear mind.
+
+---
+
+### 2. The Four-Step 20-Minute Checklist
+Keep a simple template open beside your calendar:
+1. **Empty Loose Ends (5 mins):** Scan unread tabs, desktop screenshots, and scribbled notes; archive or capture anything worth keeping into one trusted list.
+2. **Audit What Actually Shipped (5 mins):** Write down three real wins from the past five days. Acknowledging progress prevents chronic burnout.
+3. **Inspect Next Week’s Calendar (5 mins):** Spot overloaded meeting days early and carve out two non-negotiable 90-minute focus blocks before Tuesday fills up.
+4. **Choose One Anchor Outcome (5 mins):** Ask: *"If only one thing finishes cleanly next week, what makes the week a success?"*
+
+---
+
+### 3. Calm Execution Starts Before Monday
+When you sit down with Monday coffee knowing your top priority is already decided and blocked on your calendar, you eliminate hours of anxious hesitation.
+
+Over time, this weekly cadence also exposes recurring bottlenecks you would otherwise tolerate blindly. If the same type of vague meeting keeps eating Wednesday mornings, you catch it on Friday afternoon and fix the root process—turning quiet reflection into lasting leverage week after week.
+
+> "Your brain excels at solving problems—not holding forty unorganized reminders in working memory all weekend."`,
+    coverImage: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1200&h=700&fit=crop',
+    category: 'productivity',
+    tags: ['Productivity', 'Planning', 'Deep Work', 'Focus'],
+    author: {
+      id: 'user-priya',
+      name: 'Priya Sharma',
+      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face',
+      bio: 'Behavioral researcher & productivity coach.',
+    },
+    readTime: '2 min read',
+    publishedAt: '2026-11-18T15:30:00Z',
+    updatedAt: '2026-11-18T15:30:00Z',
+    isPublished: true,
+    isFeatured: false,
+    bookmarkedBy: [],
+    likes: 348,
+    views: 1875,
+  },
+
+  // Nov 14, 2026 (Blog 1 of 2) — Business
+  {
+    id: 'b-14',
+    title: 'Pricing Digital Products With Confidence: Lessons From 50 Founders',
+    slug: 'pricing-digital-products-lessons-from-founders',
+    excerpt: 'Underpricing is the fastest way for an independent product to burn out its creator. Learn how value-anchored tiers create sustainable revenue and happier customers.',
+    content: `Ask first-time indie founders how they picked their launch price, and nine times out of ten the answer is guesswork mixed with imposter syndrome: *"I looked at a competitor, felt nervous, and cut it in half."*
+
+Ironically, pricing too low rarely buys safety. Instead, it attracts the highest-support customers while starving the business of margin needed to reinvest in quality.
+
+---
+
+### 1. Price Mirrors Perceived Reliability
+In software and digital tools, buyers instinctively equate price with longevity. When a business depends on your product every morning, a \$3/month tool looks risky—customers quietly wonder if the founder will abandon it next quarter.
+
+Stronger pricing unlocks virtuous cycles:
+- **Better onboarding & documentation:** Healthy revenue pays for calm, thorough customer care.
+- **Sustainable focus:** Fewer total customers are required to cover infrastructure and engineering salaries.
+- **Honest roadmap discipline:** High-value users ask sharper product questions that benefit everyone.
+
+---
+
+### 2. Three Clear Tiers Beat Ten Confusing Add-Ons
+Keep pricing pages crystal clear so buyers decide in seconds:
+1. **Starter / Personal:** Clean core utility with zero dark patterns or surprise paywalls.
+2. **Pro / Creator:** Collaboration workflows, priority support, and automation power features.
+3. **Team / Organization:** Shared workspaces, audit logs, and centralized billing.
+
+---
+
+### 3. Grandfather Early Supporters Always
+Whenever you raise prices as your product matures, **never hike rates unexpectedly on loyal early customers**. Honoring early pricing builds word-of-mouth loyalty that paid ad budgets cannot buy.
+
+Before publishing your next pricing page, interview five paying customers and ask one simple question: *"What measurable headache did this tool remove for you this month?"* Anchor your tiers around the real economic outcome—saved engineering hours, fewer errors, or faster publishing—not just an arbitrary list of feature checkboxes.
+
+> "Charge enough to stay excited about supporting your product five years from today."`,
+    coverImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=700&fit=crop',
+    category: 'business',
+    tags: ['Business', 'Pricing', 'SaaS', 'Founders'],
+    author: {
+      id: 'user-kabir',
+      name: 'Kabir Malhotra',
+      avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&h=150&fit=crop&crop=face',
+      bio: 'Bootstrapped founder sharing candid field notes on pricing, small teams, and sustainable software.',
+    },
+    readTime: '2 min read',
+    publishedAt: '2026-11-14T16:40:00Z',
+    updatedAt: '2026-11-14T16:40:00Z',
+    isPublished: true,
+    isFeatured: false,
+    bookmarkedBy: [],
+    likes: 312,
+    views: 1740,
+  },
+
+  // Nov 14, 2026 (Blog 2 of 2) — Travel
+  {
+    id: 'b-13',
+    title: 'Kyoto After Midnight: A Quiet Photographer’s Field Notes',
+    slug: 'kyoto-after-midnight-photographers-field-notes',
+    excerpt: 'By noon, Kyoto’s iconic wooden lanes hum with tour groups. Step outside past 11 PM with a single 35mm lens and discover a city woven from lantern light and rain.',
+    content: `During peak daylight hours, visiting Kyoto’s historic districts can feel like shuffling through an outdoor museum packed shoulder to shoulder. Yet Kyoto holds a second city hidden right underneath the crowds—one that wakes up only after the last tourist buses depart and cedar shutters slide shut.
+
+---
+
+### 1. Walking Higashiyama in Rainy Silence
+Step into Ninenzaka just past 11:30 PM after a light autumn drizzle. Wet slate flagstones turn into black mirrors catching warm amber paper lanterns hung beneath centuries-old eaves.
+
+With zero daytime noise, small sensory details step forward:
+- **Water dripping off tiled roofs** along quiet stone drainage channels.
+- **Warm cedar smoke** drifting past neighborhood bathhouses wrapping up their final hour.
+- **Soft footsteps** echoing down narrow alleys where moss grows undisturbed between cobblestones.
+
+---
+
+### 2. Minimal Gear for Night Streets
+Carrying heavy tripods and three zoom lenses ruins spontaneity on narrow lanes. For quiet nocturnal walks, pack light:
+- **One fast 35mm prime lens:** Wide enough for narrow alley architecture yet intimate for candid street frames.
+- **High-ISO monochrome or warm film profile:** Embrace natural grain around glowing vending machines and ramen curtains rather than fighting shadows with harsh flash.
+- **Respect always:** Never shoot into private interiors or block residential doorways; photography thrives on quiet courtesy.
+
+---
+
+### 3. Early Dawn at Fushimi Inari
+Wrap up your late walk with warm tea and return to the mountain shrine gates around **5:45 AM** before dawn breaks. Walking upward under thousands of vermilion torii gates while forest mist lifts over the city skyline remains one of travel’s purest joys.
+
+Pause halfway up the cedar ridge at Yotsutsuji intersection to watch orange sunrise spill across southern Kyoto rooftops while distant temple bells mark 6:30 AM. By the time tour buses arrive at 9:00 AM, you have already witnessed an entire timeless city wake up in complete stillness—and earned a slow matcha breakfast beside the river.
+
+> "Every overcrowded city still keeps its quiet soul reserved for those willing to walk when the streets empty out."`,
+    coverImage: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200&h=700&fit=crop',
+    category: 'travel',
+    tags: ['Travel', 'Japan', 'Photography', 'Kyoto'],
+    author: {
+      id: 'user-sara',
+      name: 'Sara Lindqvist',
+      avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&h=150&fit=crop&crop=face',
+      bio: 'Slow-travel writer and street photographer documenting scenic railways and quiet midnight walks.',
+    },
+    readTime: '2 min read',
+    publishedAt: '2026-11-14T08:50:00Z',
+    updatedAt: '2026-11-14T08:50:00Z',
+    isPublished: true,
+    isFeatured: false,
+    bookmarkedBy: [],
+    likes: 438,
+    views: 2510,
+  },
+
+  // Nov 10, 2026 (1 Blog) — Technology
+  {
+    id: 'b-12',
+    title: 'Edge Computing & Sub-50ms Web Experiences: A Practical Guide',
+    slug: 'edge-computing-sub-50ms-web-experiences',
+    excerpt: 'Moving light routing, authentication checks, and static shell composition closer to readers cuts round-trip latency across continents.',
+    content: `Users never check where your origin data center sits—they simply notice whether a page snaps open immediately or hesitates while blank white space stares back. Speed is the invisible foundation of perceived quality on the modern web.
+
+When an origin server sits in Virginia while a reader opens an article in Mumbai or Tokyo, basic speed-of-light fiber latency adds **220–300 milliseconds** per uncached round trip before database queries even begin.
+
+---
+
+### 1. Put Read-Heavy Work Near the Reader
+Modern edge runtimes excel at lightweight orchestration right at regional points of presence:
+- **Static & ISR HTML Shells:** Serve article typography and structural markup directly from regional CDN caches in under 30ms.
+- **Smart Cache Revalidation:** Keep dynamic view counts or personalized bookmarks decoupled from initial page HTML so public pages cache effortlessly.
+- **Zero-Bloat Client Bundles:** Trim unnecessary heavy runtime libraries from public reading routes so low-end mobile phones parse JavaScript instantly.
+
+---
+
+### 2. Avoid the Edge Trap With Databases
+Moving compute to 300 cities while leaving a single relational database in one region often **slows apps down** if every edge request makes five sequential SQL hops back across the ocean.
+
+Keep your architecture honest:
+1. **Batch data fetches** cleanly into single server payloads.
+2. **Cache read-heavy reference data** regionally with short stale-while-revalidate windows.
+3. **Co-locate write-heavy transactions** right next to your primary database.
+
+---
+
+### 3. Measure Real Field Vitals, Not Just Localhost
+Your development laptop on fiber Wi-Fi hides network jitter and CPU throttling. Test on mid-range mobile hardware over simulated 4G before calling any feature fast.
+
+Keep an automated eye on Core Web Vitals—especially **Time to First Byte (TTFB)** and **Interaction to Next Paint (INP)**—every week after launch. Fast apps don’t happen from one heroic optimization pass; they stay fast because teams treat latency regressions with the same urgency as broken layout bugs.
+
+> "Performance isn’t a polish sprint at the end of a launch—it is respect for every reader’s battery and time."`,
+    coverImage: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=700&fit=crop',
+    category: 'technology',
+    tags: ['Technology', 'Performance', 'Edge', 'Next.js'],
+    author: {
+      id: 'user-lucas',
+      name: 'Lucas Meyer',
+      avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&h=150&fit=crop&crop=face',
+      bio: 'Backend architect and open-source contributor exploring edge runtimes and resilient systems.',
+    },
+    readTime: '2 min read',
+    publishedAt: '2026-11-10T11:20:00Z',
+    updatedAt: '2026-11-10T11:20:00Z',
+    isPublished: true,
+    isFeatured: false,
+    bookmarkedBy: [],
+    likes: 325,
+    views: 1890,
+  },
+
+  // 1. Featured Story 1 from Reference (Nov 9, 2026)
   {
     id: 'b-1',
     title: 'Top 10 Breathtaking Places You Must Visit',
@@ -184,13 +909,66 @@ Whether undertaking the classic 5-day **W-Trek** or the full 8-day **O-Circuit**
       bio: 'Travel writer, photographer, and outdoor enthusiast.',
     },
     readTime: '9 min read',
-    publishedAt: '2026-11-07T08:30:00Z',
-    updatedAt: '2026-11-07T08:30:00Z',
+    publishedAt: '2026-11-09T10:15:00Z',
+    updatedAt: '2026-11-09T10:15:00Z',
     isPublished: true,
     isFeatured: true,
     bookmarkedBy: [],
     likes: 342,
     views: 1820,
+  },
+
+  // Nov 9, 2026 (Blog 2 of 2) — Education
+  {
+    id: 'b-23',
+    title: 'The Feynman Loop: Testing What You Actually Understand',
+    slug: 'the-feynman-loop-testing-what-you-understand',
+    excerpt: 'Recognizing technical jargon is not the same as understanding how a system works. A four-step explanation loop turns shaky intuition into durable mastery.',
+    content: `Highlighters create a comforting illusion of progress. Re-reading chapters and nodding along to fluent lecture slides feels effortless—until an unfamiliar problem exposes how little of that fluency translates into independent problem-solving.
+
+Richard Feynman drew a sharp line between **knowing the name of something** and **actually understanding it**. Whenever you strip away technical labels and try to explain an idea in plain, conversational sentences, weak assumptions surface immediately.
+
+---
+
+### 1. Why Plain Language Exposes Blind Spots
+Complex terminology acts like verbal scaffolding that lets us skip over missing links in a causal chain. Words like *"encapsulation,"* *"momentum,"* or *"cache coherence"* sound authoritative even when our mental picture of what happens step by step is foggy.
+
+Running an idea through the Feynman Loop forces precision:
+- **Step 1 — Pick one concrete concept:** Avoid giant topics like "distributed systems"; zoom into "how consensus prevents split-brain writes."
+- **Step 2 — Teach it to a curious beginner:** Write out the explanation using everyday analogies and short sentences on a blank page.
+- **Step 3 — Spot the hand-waving:** Any sentence where you feel tempted to say *"and then magic happens"* or fall back on jargon marks an exact learning gap.
+- **Step 4 — Return to the source with surgical focus:** Read only what closes that specific gap, then rewrite the explanation tighter than before.
+
+---
+
+### 2. Using Micro-Essays as Your Learning Engine
+You do not need a chalkboard or live classroom to practice this daily. Keep a private scratchpad—or publish short reader-friendly notes—where every new concept you learn must survive a **250-word plain-English summary**.
+
+---
+
+### 3. Depth Over Speed
+Covering ten chapters superficially leaves almost nothing usable a month later. Deeply understanding three foundational mental models lets you derive dozens of advanced patterns on demand.
+
+Next time you finish a dense engineering chapter or research article, close the tab immediately and explain its core argument onto a blank card in your own words. You will spot fuzzy assumptions within sixty seconds—and the concepts that survive your own plain-language audit will stick permanently.
+
+> "If you cannot explain an idea simply to someone outside your field, you are still memorizing rather than understanding."`,
+    coverImage: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200&h=700&fit=crop',
+    category: 'education',
+    tags: ['Education', 'Learning', 'Mental Models', 'Study'],
+    author: {
+      id: 'user-dev',
+      name: 'Dev Patel',
+      avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&h=150&fit=crop&crop=face',
+      bio: 'CS grad student sharing plain-English mental models, study systems, and distributed architectures.',
+    },
+    readTime: '2 min read',
+    publishedAt: '2026-11-09T07:55:00Z',
+    updatedAt: '2026-11-09T07:55:00Z',
+    isPublished: true,
+    isFeatured: false,
+    bookmarkedBy: [],
+    likes: 263,
+    views: 1380,
   },
 
   // 2. Featured Story 2 from Reference
@@ -339,6 +1117,63 @@ Every productivity technique is completely useless if your prefrontal cortex is 
     views: 2450,
   },
 
+  // Nov 6, 2026 (Blog 2 of 2) — Health
+  {
+    id: 'b-24',
+    title: 'Zone 2 Endurance: Why Slow Running Builds Stronger Hearts',
+    slug: 'zone-2-endurance-slow-running-stronger-hearts',
+    excerpt: 'Chasing personal records on every workout leads straight to fatigue and shin splints. Conversational aerobic miles unlock mitochondrial efficiency and long-term vitality.',
+    content: `Walk into any city park at dawn and you will spot the same pattern among recreational runners: clenched jaws, ragged breathing, and GPS watches flashing red as athletes sprint every five-kilometer loop like a championship final.
+
+Three weeks later, half of them stop running altogether with sore knees or nagging exhaustion. The secret practiced by elite marathoners and longevity clinicians alike is surprisingly gentle: **80% of endurance training belongs at an unhurried, conversational pace known as Zone 2**.
+
+---
+
+### 1. What Actually Happens Inside Zone 2
+Zone 2 sits roughly around **65–75% of your maximum heart rate**—an intensity where you feel comfortably warm, breathe steadily through your nose or speak full sentences without gasping, and could sustain the effort for an hour or more.
+
+At this aerobic threshold, your body adapts in ways high-intensity sprints cannot replicate:
+- **Mitochondrial density surges:** Slow-twitch muscle fibers multiply cellular power plants that burn fat cleanly as steady fuel.
+- **Capillary networks expand:** Tiny blood vessels wrap more densely around working muscle, delivering oxygen with less cardiac strain.
+- **Resting heart rate drops:** Stroke volume strengthens, allowing your heart to pump more blood per beat all day long.
+
+---
+
+### 2. Leaving Ego at the Front Door
+The hardest part of Zone 2 training is not physical—it is psychological. Moving noticeably slower than your maximum speed can feel awkward when faster runners pass you on the bike path.
+
+Keep three simple rules:
+1. **Use the Talk Test:** If you cannot speak an entire natural sentence aloud without pausing for air, slow down or mix in brisk walking intervals.
+2. **Keep hard days genuinely hard, easy days truly easy:** Avoid the exhausting gray zone in between where stress stays high without peak adaptation.
+3. **Track consistency over single sessions:** Three 35-minute easy runs every week beat one heroic Sunday sprint followed by ten days on the couch.
+
+---
+
+### 3. Energy That Carries Into Everyday Life
+Unlike punishing interval sessions that leave you famished and foggy at your desk, Zone 2 miles leave you noticeably calmer, clearer-headed, and sleeping deeper the same evening.
+
+If you are starting from scratch, commit to three relaxed 30-minute jog-walk outings over the next ten days while breathing comfortably enough to hold a conversation. Within a month, you will notice lower resting pulse, steadier mood during intense workweeks, and legs that look forward to lacing up rather than dreading the next session.
+
+> "Train slower than your pride wants today so your heart remains effortless and strong decades from now."`,
+    coverImage: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&h=700&fit=crop',
+    category: 'health',
+    tags: ['Health', 'Running', 'Endurance', 'Longevity'],
+    author: {
+      id: 'user-meera',
+      name: 'Meera Nair',
+      avatar: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=150&h=150&fit=crop&crop=face',
+      bio: 'Physiotherapist & amateur marathoner exploring posture, circadian health, and daily movement.',
+    },
+    readTime: '3 min read',
+    publishedAt: '2026-11-06T06:40:00Z',
+    updatedAt: '2026-11-06T06:40:00Z',
+    isPublished: true,
+    isFeatured: false,
+    bookmarkedBy: [],
+    likes: 288,
+    views: 1465,
+  },
+
   // 3. Featured Story 3 from Reference
   {
     id: 'b-3',
@@ -424,8 +1259,8 @@ CSS animations with robotic, linear easing feel jarring and unnatural. In 2026, 
       bio: 'Product designer & creative director.',
     },
     readTime: '4 min read',
-    publishedAt: '2026-11-05T14:20:00Z',
-    updatedAt: '2026-11-05T14:20:00Z',
+    publishedAt: '2026-11-03T14:20:00Z',
+    updatedAt: '2026-11-03T14:20:00Z',
     isPublished: true,
     isFeatured: true,
     bookmarkedBy: [],
@@ -511,14 +1346,14 @@ The skills that define exceptional engineers in 2026 are:
     category: 'technology',
     tags: ['Technology', 'AI', 'Software Architecture', 'Future of Work'],
     author: {
-      id: 'user-admin',
-      name: 'Admin User',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face',
-      bio: 'Platform Administrator & Chief Editor at InkSpace.',
+      id: 'user-lucas',
+      name: 'Lucas Meyer',
+      avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&h=150&fit=crop&crop=face',
+      bio: 'Backend architect and open-source contributor exploring edge runtimes and resilient systems.',
     },
     readTime: '4 min read',
-    publishedAt: '2026-11-04T10:00:00Z',
-    updatedAt: '2026-11-04T10:00:00Z',
+    publishedAt: '2026-10-31T10:00:00Z',
+    updatedAt: '2026-10-31T10:00:00Z',
     isPublished: true,
     isFeatured: false,
     bookmarkedBy: [],
@@ -588,13 +1423,13 @@ InkSpace was founded as an intentional sanctuary against the noise of the attent
     tags: ['Editorial', 'Writing', 'Culture', 'Philosophy'],
     author: {
       id: 'user-admin',
-      name: 'Admin User',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face',
-      bio: 'Platform Administrator & Chief Editor at InkSpace.',
+      name: 'Arjun Kapoor',
+      avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
+      bio: 'Chief Editor & Platform Lead at InkSpace.',
     },
     readTime: '4 min read',
-    publishedAt: '2026-11-03T14:30:00Z',
-    updatedAt: '2026-11-03T14:30:00Z',
+    publishedAt: '2026-10-29T16:30:00Z',
+    updatedAt: '2026-10-29T16:30:00Z',
     isPublished: true,
     isFeatured: false,
     bookmarkedBy: [],
@@ -670,14 +1505,14 @@ You never truly know if your failover architecture works until it is tested unde
     category: 'technology',
     tags: ['Technology', 'Engineering', 'Architecture', 'DevOps'],
     author: {
-      id: 'user-admin',
-      name: 'Admin User',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face',
-      bio: 'Platform Administrator & Chief Editor at InkSpace.',
+      id: 'user-ananya',
+      name: 'Ananya Verma',
+      avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face',
+      bio: 'Frontend engineer writing about local-first web apps, CSS craftsmanship, and calm weekend routines.',
     },
     readTime: '4 min read',
-    publishedAt: '2026-11-02T11:15:00Z',
-    updatedAt: '2026-11-02T11:15:00Z',
+    publishedAt: '2026-10-29T10:15:00Z',
+    updatedAt: '2026-10-29T10:15:00Z',
     isPublished: true,
     isFeatured: false,
     bookmarkedBy: [],
@@ -751,14 +1586,14 @@ Embrace active recovery:
     category: 'productivity',
     tags: ['Productivity', 'Psychology', 'Flow State', 'Focus'],
     author: {
-      id: 'user-admin',
-      name: 'Admin User',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face',
-      bio: 'Platform Administrator & Chief Editor at InkSpace.',
+      id: 'user-daniel',
+      name: 'Daniel Okafor',
+      avatar: 'https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=150&h=150&fit=crop&crop=face',
+      bio: 'Visual designer and filter-coffee fan obsessing over editorial typography and thoughtful interfaces.',
     },
     readTime: '3 min read',
-    publishedAt: '2026-11-01T09:00:00Z',
-    updatedAt: '2026-11-01T09:00:00Z',
+    publishedAt: '2026-10-25T09:00:00Z',
+    updatedAt: '2026-10-25T09:00:00Z',
     isPublished: true,
     isFeatured: false,
     bookmarkedBy: [],
@@ -798,28 +1633,12 @@ Software is the greatest business model ever invented because the marginal cost 
 By leveraging modern serverless cloud architectures, managed databases, and automated developer tooling:
 - A team of three engineers can easily support a software platform serving tens of thousands of active customers.
 - Operational gross margins routinely exceed 85% to 90%.
-- With fixed overhead kept spartan, a bootstrapped business generating id: 'b-8',
-    title: 'Bootstrapping Sustainable Companies: The Power of Customer-Funded Independence',
-    slug: 'bootstrapping-sustainable-companies-customer-funded-independence',
-    excerpt: 'Why customer-funded profitability beats hypergrowth burn rates, and how independent founders are building durable, high-margin software businesses.',
-    content: \` million in annual recurring revenue often produces more net take-home profit than a venture-backed startup generating id: 'b-8',
-    title: 'Bootstrapping Sustainable Companies: The Power of Customer-Funded Independence',
-    slug: 'bootstrapping-sustainable-companies-customer-funded-independence',
-    excerpt: 'Why customer-funded profitability beats hypergrowth burn rates, and how independent founders are building durable, high-margin software businesses.',
-    content: \`0 million while burning id: 'b-8',
-    title: 'Bootstrapping Sustainable Companies: The Power of Customer-Funded Independence',
-    slug: 'bootstrapping-sustainable-companies-customer-funded-independence',
-    excerpt: 'Why customer-funded profitability beats hypergrowth burn rates, and how independent founders are building durable, high-margin software businesses.',
-    content: \`2 million.
+- With fixed overhead kept spartan, a bootstrapped business generating $3 million in annual recurring revenue often produces more net take-home profit than a venture-backed startup generating $50 million while burning $12 million.
 
 ---
 
 ### 3. Solving Pain Points, Not Chasing Trends
-Venture capital demands massive id: 'b-8',
-    title: 'Bootstrapping Sustainable Companies: The Power of Customer-Funded Independence',
-    slug: 'bootstrapping-sustainable-companies-customer-funded-independence',
-    excerpt: 'Why customer-funded profitability beats hypergrowth burn rates, and how independent founders are building durable, high-margin software businesses.',
-    content: \`0-billion total addressable markets (TAMs) because funds need massive outlier outcomes to cover their losses on failed investments. 
+Venture capital demands massive $10-billion total addressable markets (TAMs) because funds need massive outlier outcomes to cover their losses on failed investments. 
 
 Bootstrapped founders, by contrast, thrive in focused, highly specific niche markets:
 - You don't need to conquer the entire global productivity market; you can build the finest publishing tool for independent technical writers.
@@ -846,14 +1665,14 @@ True wealth is not a headline net worth printed in a tech blog. True wealth is o
     category: 'business',
     tags: ['Business', 'Startups', 'Bootstrapping', 'SaaS', 'Leadership'],
     author: {
-      id: 'user-admin',
-      name: 'Admin User',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face',
-      bio: 'Platform Administrator & Chief Editor at InkSpace.',
+      id: 'user-kabir',
+      name: 'Kabir Malhotra',
+      avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&h=150&fit=crop&crop=face',
+      bio: 'Bootstrapped founder sharing candid field notes on pricing, small teams, and sustainable software.',
     },
-    readTime: '4 min read',
-    publishedAt: '2026-10-30T15:20:00Z',
-    updatedAt: '2026-10-30T15:20:00Z',
+    readTime: '3 min read',
+    publishedAt: '2026-10-22T15:20:00Z',
+    updatedAt: '2026-10-22T15:20:00Z',
     isPublished: true,
     isFeatured: false,
     bookmarkedBy: [],
@@ -919,14 +1738,14 @@ Paris is a masterclass in acoustic urban architecture:
     category: 'lifestyle',
     tags: ['Lifestyle', 'Mindfulness', 'Travel', 'Cities', 'Architecture'],
     author: {
-      id: 'user-admin',
-      name: 'Admin User',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face',
-      bio: 'Platform Administrator & Chief Editor at InkSpace.',
+      id: 'user-alex',
+      name: 'Alex Kumar',
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
+      bio: 'Travel writer, photographer, and outdoor enthusiast.',
     },
     readTime: '4 min read',
-    publishedAt: '2026-10-28T08:45:00Z',
-    updatedAt: '2026-10-28T08:45:00Z',
+    publishedAt: '2026-10-19T08:45:00Z',
+    updatedAt: '2026-10-19T08:45:00Z',
     isPublished: true,
     isFeatured: false,
     bookmarkedBy: [],
@@ -994,14 +1813,14 @@ The goal is to cultivate a **bi-literate brain**:
     category: 'education',
     tags: ['Education', 'Books', 'Learning', 'Cognition'],
     author: {
-      id: 'user-rohan',
-      name: 'Rohan Mehta',
-      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face',
-      bio: 'Product designer & creative director.',
+      id: 'user-nisha',
+      name: 'Nisha Deshmukh',
+      avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150&h=150&fit=crop&crop=face',
+      bio: 'Literature educator writing about deep reading, analog notebooks, and balanced digital habits.',
     },
     readTime: '4 min read',
-    publishedAt: '2026-10-25T13:10:00Z',
-    updatedAt: '2026-10-25T13:10:00Z',
+    publishedAt: '2026-10-14T13:10:00Z',
+    updatedAt: '2026-10-14T13:10:00Z',
     isPublished: true,
     isFeatured: false,
     bookmarkedBy: [],
@@ -1084,14 +1903,14 @@ Your body's circadian clock is intimately linked to thermal regulation:
     category: 'health',
     tags: ['Health', 'Sleep', 'Circadian', 'Wellness'],
     author: {
-      id: 'user-priya',
-      name: 'Priya Sharma',
-      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face',
-      bio: 'Behavioral researcher & productivity coach.',
+      id: 'user-meera',
+      name: 'Meera Nair',
+      avatar: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=150&h=150&fit=crop&crop=face',
+      bio: 'Physiotherapist & amateur marathoner exploring posture, circadian health, and daily movement.',
     },
     readTime: '5 min read',
-    publishedAt: '2026-10-20T10:00:00Z',
-    updatedAt: '2026-10-20T10:00:00Z',
+    publishedAt: '2026-10-11T10:00:00Z',
+    updatedAt: '2026-10-11T10:00:00Z',
     isPublished: true,
     isFeatured: false,
     bookmarkedBy: [],
@@ -1102,12 +1921,44 @@ Your body's circadian clock is intimately linked to thermal regulation:
 
 export const initialComments: Comment[] = [
   {
+    id: 'c-5',
+    blogId: 'b-22',
+    authorName: 'Ritu Sharma',
+    authorAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face',
+    content: 'Switched our team’s internal notes editor to IndexedDB optimistic writes last month—zero spinner lag on train commutes completely changed how often everyone writes.',
+    createdAt: '2026-12-07T14:20:00Z',
+  },
+  {
+    id: 'c-6',
+    blogId: 'b-20',
+    authorName: 'Vikram Nair',
+    authorAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face',
+    content: 'Direct builder context without endless handoff tickets is spot on. Our 4-person crew ships twice as smoothly as my last 40-person org.',
+    createdAt: '2026-12-03T10:15:00Z',
+  },
+  {
+    id: 'c-7',
+    blogId: 'b-17',
+    authorName: 'Hannah Brooks',
+    authorAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=face',
+    content: 'Took the Bernina Express this past October and stepping out at Alp Grüm with snow dusting the pines was unforgettable.',
+    createdAt: '2026-11-25T16:40:00Z',
+  },
+  {
+    id: 'c-8',
+    blogId: 'b-14',
+    authorName: 'Kabir Malhotra',
+    authorAvatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face',
+    content: 'Grandfathering early supporters is the most underrated trust builder in SaaS. Still grateful to tools that honored our Day-1 rate years later.',
+    createdAt: '2026-11-15T11:05:00Z',
+  },
+  {
     id: 'c-1',
     blogId: 'b-1',
     authorName: 'Elena Rostova',
     authorAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=face',
     content: 'The High Tatras are truly magical! I hiked the Tatranska Magistrala last September and the mountain huts serving hot goulash made the trip unforgettable.',
-    createdAt: '2026-11-07T12:45:00Z',
+    createdAt: '2026-11-09T14:45:00Z',
   },
   {
     id: 'c-2',
@@ -1115,7 +1966,7 @@ export const initialComments: Comment[] = [
     authorName: 'Marcus Vance',
     authorAvatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face',
     content: 'Wonderful photography and sensible advice on packing weight. Adding the Huayhuash circuit to my 2027 wishlist.',
-    createdAt: '2026-11-07T15:20:00Z',
+    createdAt: '2026-11-10T08:20:00Z',
   },
   {
     id: 'c-3',
@@ -1123,7 +1974,7 @@ export const initialComments: Comment[] = [
     authorName: 'David Kim',
     authorAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face',
     content: 'The multi-agent orchestration perspective resonates deeply. As a lead engineer, my role has shifted from code author to architectural reviewer.',
-    createdAt: '2026-11-04T12:10:00Z',
+    createdAt: '2026-11-01T12:10:00Z',
   },
   {
     id: 'c-4',
@@ -1131,11 +1982,11 @@ export const initialComments: Comment[] = [
     authorName: 'Claire Duhamel',
     authorAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face',
     content: 'So thrilled to see editorial serif typography and long-form depth celebrated here. Beautiful manifesto from the editorial team.',
-    createdAt: '2026-11-03T18:05:00Z',
+    createdAt: '2026-10-30T18:05:00Z',
   },
 ];
 
-const BLOGS_STORAGE_KEY = 'inkspace_blogs_v5';
+const BLOGS_STORAGE_KEY = 'inkspace_blogs_v7';
 
 // Helper to get blogs from localStorage or fallback
 // Helper to calculate reading time dynamically (200 words per minute)
@@ -1152,6 +2003,8 @@ export function getStoredBlogs(): Blog[] {
     if (!raw) {
       // Migrate any custom created blogs from older storage if present
       const oldRaw =
+        localStorage.getItem('inkspace_blogs_v6') ||
+        localStorage.getItem('inkspace_blogs_v5') ||
         localStorage.getItem('inkspace_blogs_v4') ||
         localStorage.getItem('inkspace_blogs_v3') ||
         localStorage.getItem('inkspace_blogs');
